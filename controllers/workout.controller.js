@@ -43,7 +43,8 @@ module.exports.updateWorkout = async (req, res) => {
       return res.status(404).json({ message: 'Workout not found' });
     }
 
-    if (workout.userId !== req.user.id) {
+    // FIX: Convert both to String before comparing (userId is String, req.user.id is ObjectId)
+    if (workout.userId.toString() !== req.user.id.toString()) {
       return res.status(403).json({ message: 'Forbidden: You can only update your own workouts' });
     }
 
@@ -73,7 +74,8 @@ module.exports.deleteWorkout = async (req, res) => {
       return res.status(404).json({ message: 'Workout not found' });
     }
 
-    if (workout.userId !== req.user.id) {
+    // FIX: Convert both to String before comparing
+    if (workout.userId.toString() !== req.user.id.toString()) {
       return res.status(403).json({ message: 'Forbidden: You can only delete your own workouts' });
     }
 
@@ -96,7 +98,8 @@ module.exports.completeWorkoutStatus = async (req, res) => {
       return res.status(404).json({ message: 'Workout not found' });
     }
 
-    if (workout.userId !== req.user.id) {
+    // FIX: Convert both to String before comparing
+    if (workout.userId.toString() !== req.user.id.toString()) {
       return res.status(403).json({ message: 'Forbidden: You can only update your own workouts' });
     }
 
